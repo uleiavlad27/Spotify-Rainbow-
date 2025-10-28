@@ -1,10 +1,6 @@
 import { useState, useEffect } from "react";
 
-/**
- * A simple custom hook that fetches data from the given URL.
- * @param url The resource URL to fetch.
- * @returns An object with { data, loading, error }.
- */
+
 function useFetch<T>(url: string): { data: T | null; loading: boolean; error: Error | null } {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState<boolean>(true);

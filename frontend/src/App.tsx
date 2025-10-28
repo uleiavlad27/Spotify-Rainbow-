@@ -13,7 +13,6 @@ const App: React.FC = () => {
   const [token, setToken] = useState<string | null>(null);
   const [matchedSongs, setMatchedSongs] = useState<MatchedSongs | null>(null);
 
-  // On mount, try to get the token from the URL (after Spotify callback).
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tokenFromUrl = params.get("token");
@@ -22,19 +21,17 @@ const App: React.FC = () => {
     }
   }, []);
 
-  // Fetch the Spotify auth URL from your backend (via the proxy)
   const fetchAuthUrl = async () => {
     try {
       const response = await fetch("/api/auth-url");
       const data = await response.json();
-      // Redirect to the Spotify authentication page.
+      
       window.location.href = data.auth_url;
     } catch (error) {
       console.error("Error fetching auth URL:", error);
     }
   };
 
-  // Handle form submission from ColorPicker and call your backend's process-songs endpoint.
   const handleColorSubmit = async ({ numSongs, targetColor }) => {
     if (!token) {
       alert("Please authenticate with Spotify first.");
@@ -44,11 +41,9 @@ const App: React.FC = () => {
       const response = await fetch("/api/process-songs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // Change "num_songs" to "total_tracks" and add "top_n" if needed.
         body: JSON.stringify({ token, total_tracks: numSongs, target_color: targetColor, top_n: 10 })
       });
       
-      // Check if the response has content
       const text = await response.text();
       if (!text) {
         throw new Error("Empty response from the server");

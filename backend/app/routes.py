@@ -12,7 +12,6 @@ def callback():
     code = request.args.get("code")
     token = get_token_from_code(code)
     if token:
-        # Redirect to the frontend with the token as a query parameter.
         return redirect(f"http://localhost:5173?token={token}")
     else:
         return jsonify({"error": "Failed to obtain access token"}), 400
@@ -22,7 +21,7 @@ def process_songs():
     data = request.get_json()
     token = data.get("token")
     num_songs = data.get("num_songs", 20)
-    target_color = data.get("target_color")  # Extract target color from the request
+    target_color = data.get("target_color")
     if not token:
         return jsonify({"error": "Missing token"}), 400
 

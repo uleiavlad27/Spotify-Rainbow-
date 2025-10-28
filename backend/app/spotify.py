@@ -37,11 +37,6 @@ def SpotipyAuth(token):
     return spotipy.Spotify(auth=token)
 
 def process_spotify_data(token, total_tracks, target_color, top_n=100):
-    """
-    Retrieve the user's top tracks (up to total_tracks) and then return
-    the top_n songs whose album image dominant colors are closest to target_color.
-    target_color should be provided as a hex string (e.g. "#ff0000").
-    """
     spotify_client = SpotipyAuth(token)
     limit = 50
     songs_list = []
@@ -53,7 +48,6 @@ def process_spotify_data(token, total_tracks, target_color, top_n=100):
     target_rgb = hex_to_rgb(target_color)
     top_songs = get_top_n_songs_with_color(songs_list, target_rgb, top_n)
     
-    # Format the result as a list of dictionaries.
     result = []
     for song in top_songs:
         url, name = song
